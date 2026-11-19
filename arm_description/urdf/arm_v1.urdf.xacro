@@ -1,0 +1,126 @@
+<?xml version="1.0"?>
+<robot xmlns:xacro="http://www.ros.org/wiki/xacro" name="robotech_arm">
+
+  <xacro:property name="base_h"   value="0.05"/>
+  <xacro:property name="column_h" value="0.15"/>
+  <xacro:property name="l1"       value="0.30"/>
+  <xacro:property name="l2"       value="0.25"/>
+  <xacro:property name="l3"       value="0.10"/>
+
+  <material name="purple"><color rgba="0.55 0.35 0.85 1"/></material>
+  <material name="white"><color rgba="0.95 0.95 0.95 1"/></material>
+  <material name="cyan"><color rgba="0.20 0.80 0.85 1"/></material>
+  <material name="gray"><color rgba="0.50 0.50 0.50 1"/></material>
+  <material name="red"><color rgba="0.90 0.20 0.20 1"/></material>
+
+  <link name="base_link">
+    <visual>
+      <origin xyz="0 0 ${base_h/2}"/>
+      <geometry><box size="0.20 0.20 ${base_h}"/></geometry>
+      <material name="gray"/>
+    </visual>
+  </link>
+
+  <joint name="base_yaw" type="revolute">
+    <parent link="base_link"/>
+    <child link="turret_link"/>
+    <origin xyz="0 0 ${base_h}"/>
+    <axis xyz="0 0 1"/>
+    <limit lower="-3.14" upper="3.14" effort="10" velocity="1.0"/>
+  </joint>
+  <link name="turret_link">
+    <visual>
+      <origin xyz="0 0 ${column_h/2}"/>
+      <geometry><cylinder radius="0.04" length="${column_h}"/></geometry>
+      <material name="white"/>
+    </visual>
+  </link>
+
+  <joint name="shoulder_pitch" type="revolute">
+    <parent link="turret_link"/>
+    <child link="upper_arm_link"/>
+    <origin xyz="0 0 ${column_h}"/>
+    <axis xyz="0 1 0"/>
+    <limit lower="-1.57" upper="1.57" effort="10" velocity="1.0"/>
+  </joint>
+  <link name="upper_arm_link">
+    <visual>
+      <origin xyz="0 0 ${l1/2}"/>
+      <geometry><box size="0.05 0.05 ${l1}"/></geometry>
+      <material name="purple"/>
+    </visual>
+  </link>
+
+  <joint name="elbow_pitch" type="revolute">
+    <parent link="upper_arm_link"/>
+    <child link="forearm_link"/>
+    <origin xyz="0 0 ${l1}"/>
+    <axis xyz="0 1 0"/>
+    <limit lower="-2.6" upper="2.6" effort="10" velocity="1.0"/>
+  </joint>
+  <link name="forearm_link">
+    <visual>
+      <origin xyz="0 0 ${l2/2}"/>
+      <geometry><box size="0.04 0.04 ${l2}"/></geometry>
+      <material name="cyan"/>
+    </visual>
+  </link>
+
+  <joint name="wrist_pitch" type="revolute">
+    <parent link="forearm_link"/>
+    <child link="gripper_base"/>
+    <origin xyz="0 0 ${l2}"/>
+    <axis xyz="0 1 0"/>
+    <limit lower="-3.14" upper="3.14" effort="10" velocity="1.0"/>
+  </joint>
+  <link name="gripper_base">
+    <visual>
+      <origin xyz="0 0 0.015"/>
+      <geometry><box size="0.03 0.12 0.03"/></geometry>
+      <material name="purple"/>
+    </visual>
+  </link>
+
+  <joint name="finger_left_joint" type="prismatic">
+    <parent link="gripper_base"/>
+    <child link="finger_left"/>
+    <origin xyz="0 0.01 0.03"/>
+    <axis xyz="0 1 0"/>
+    <limit lower="0.0" upper="0.045" effort="5" velocity="0.1"/>
+  </joint>
+  <link name="finger_left">
+    <visual>
+      <origin xyz="0 0 0.035"/>
+      <geometry><box size="0.02 0.01 0.07"/></geometry>
+      <material name="cyan"/>
+    </visual>
+  </link>
+
+  <joint name="finger_right_joint" type="prismatic">
+    <parent link="gripper_base"/>
+    <child link="finger_right"/>
+    <origin xyz="0 -0.01 0.03"/>
+    <axis xyz="0 -1 0"/>
+    <limit lower="0.0" upper="0.045" effort="5" velocity="0.1"/>
+  </joint>
+  <link name="finger_right">
+    <visual>
+      <origin xyz="0 0 0.035"/>
+      <geometry><box size="0.02 0.01 0.07"/></geometry>
+      <material name="cyan"/>
+    </visual>
+  </link>
+
+  <joint name="tool_tip_joint" type="fixed">
+    <parent link="gripper_base"/>
+    <child link="tool_tip"/>
+    <origin xyz="0 0 ${l3}"/>
+  </joint>
+  <link name="tool_tip">
+    <visual>
+      <geometry><sphere radius="0.008"/></geometry>
+      <material name="red"/>
+    </visual>
+  </link>
+
+</robot>

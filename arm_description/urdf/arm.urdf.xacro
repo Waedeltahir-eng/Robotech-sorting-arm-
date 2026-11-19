@@ -1,26 +1,41 @@
 <?xml version="1.0"?>
 <robot xmlns:xacro="http://www.ros.org/wiki/xacro" name="robotech_arm">
 
+  <!-- Joint positions below are the SAME as v1, so arm_kinematics.py stays correct.
+       Only the visuals (shapes and colors) changed. -->
   <xacro:property name="base_h"   value="0.05"/>
   <xacro:property name="column_h" value="0.15"/>
   <xacro:property name="l1"       value="0.30"/>
   <xacro:property name="l2"       value="0.25"/>
   <xacro:property name="l3"       value="0.10"/>
+  <xacro:property name="pi2"      value="1.5708"/>
 
-  <material name="purple"><color rgba="0.55 0.35 0.85 1"/></material>
-  <material name="white"><color rgba="0.95 0.95 0.95 1"/></material>
-  <material name="cyan"><color rgba="0.20 0.80 0.85 1"/></material>
-  <material name="gray"><color rgba="0.50 0.50 0.50 1"/></material>
+  <material name="white"><color rgba="0.93 0.93 0.95 1"/></material>
+  <material name="orange"><color rgba="1.00 0.55 0.10 1"/></material>
+  <material name="dark"><color rgba="0.20 0.20 0.23 1"/></material>
   <material name="red"><color rgba="0.90 0.20 0.20 1"/></material>
+  <material name="cyan"><color rgba="0.20 0.80 0.90 1"/></material>
 
+  <!-- ===== Base ===== -->
   <link name="base_link">
     <visual>
-      <origin xyz="0 0 ${base_h/2}"/>
-      <geometry><box size="0.20 0.20 ${base_h}"/></geometry>
-      <material name="gray"/>
+      <origin xyz="0 0 0.015"/>
+      <geometry><cylinder radius="0.11" length="0.03"/></geometry>
+      <material name="dark"/>
+    </visual>
+    <visual>
+      <origin xyz="0 0 0.040"/>
+      <geometry><cylinder radius="0.085" length="0.02"/></geometry>
+      <material name="white"/>
+    </visual>
+    <visual>
+      <origin xyz="0 0 0.0305"/>
+      <geometry><cylinder radius="0.090" length="0.003"/></geometry>
+      <material name="orange"/>
     </visual>
   </link>
 
+  <!-- J1: base yaw -->
   <joint name="base_yaw" type="revolute">
     <parent link="base_link"/>
     <child link="turret_link"/>
@@ -31,11 +46,18 @@
   <link name="turret_link">
     <visual>
       <origin xyz="0 0 ${column_h/2}"/>
-      <geometry><cylinder radius="0.04" length="${column_h}"/></geometry>
+      <geometry><cylinder radius="0.05" length="${column_h}"/></geometry>
       <material name="white"/>
+    </visual>
+    <!-- shoulder motor housing (fixed to the turret) -->
+    <visual>
+      <origin xyz="0 0 ${column_h}" rpy="${pi2} 0 0"/>
+      <geometry><cylinder radius="0.055" length="0.13"/></geometry>
+      <material name="dark"/>
     </visual>
   </link>
 
+  <!-- J2: shoulder pitch -->
   <joint name="shoulder_pitch" type="revolute">
     <parent link="turret_link"/>
     <child link="upper_arm_link"/>
@@ -45,12 +67,24 @@
   </joint>
   <link name="upper_arm_link">
     <visual>
+      <origin xyz="0 0 0" rpy="${pi2} 0 0"/>
+      <geometry><cylinder radius="0.045" length="0.15"/></geometry>
+      <material name="orange"/>
+    </visual>
+    <visual>
       <origin xyz="0 0 ${l1/2}"/>
-      <geometry><box size="0.05 0.05 ${l1}"/></geometry>
-      <material name="purple"/>
+      <geometry><cylinder radius="0.035" length="${l1 - 0.06}"/></geometry>
+      <material name="white"/>
+    </visual>
+    <!-- elbow housing (fixed to the upper arm) -->
+    <visual>
+      <origin xyz="0 0 ${l1}" rpy="${pi2} 0 0"/>
+      <geometry><cylinder radius="0.05" length="0.10"/></geometry>
+      <material name="dark"/>
     </visual>
   </link>
 
+  <!-- J3: elbow pitch -->
   <joint name="elbow_pitch" type="revolute">
     <parent link="upper_arm_link"/>
     <child link="forearm_link"/>
@@ -60,12 +94,24 @@
   </joint>
   <link name="forearm_link">
     <visual>
+      <origin xyz="0 0 0" rpy="${pi2} 0 0"/>
+      <geometry><cylinder radius="0.04" length="0.12"/></geometry>
+      <material name="orange"/>
+    </visual>
+    <visual>
       <origin xyz="0 0 ${l2/2}"/>
-      <geometry><box size="0.04 0.04 ${l2}"/></geometry>
-      <material name="cyan"/>
+      <geometry><cylinder radius="0.03" length="${l2 - 0.06}"/></geometry>
+      <material name="white"/>
+    </visual>
+    <!-- wrist housing (fixed to the forearm) -->
+    <visual>
+      <origin xyz="0 0 ${l2}" rpy="${pi2} 0 0"/>
+      <geometry><cylinder radius="0.04" length="0.09"/></geometry>
+      <material name="dark"/>
     </visual>
   </link>
 
+  <!-- J4: wrist pitch -->
   <joint name="wrist_pitch" type="revolute">
     <parent link="forearm_link"/>
     <child link="gripper_base"/>
@@ -75,12 +121,18 @@
   </joint>
   <link name="gripper_base">
     <visual>
-      <origin xyz="0 0 0.015"/>
-      <geometry><box size="0.03 0.12 0.03"/></geometry>
-      <material name="purple"/>
+      <origin xyz="0 0 0" rpy="${pi2} 0 0"/>
+      <geometry><cylinder radius="0.032" length="0.11"/></geometry>
+      <material name="orange"/>
+    </visual>
+    <visual>
+      <origin xyz="0 0 0.02"/>
+      <geometry><box size="0.04 0.12 0.03"/></geometry>
+      <material name="dark"/>
     </visual>
   </link>
 
+  <!-- Gripper fingers: 0 = closed, 0.045 = fully open -->
   <joint name="finger_left_joint" type="prismatic">
     <parent link="gripper_base"/>
     <child link="finger_left"/>
@@ -91,8 +143,13 @@
   <link name="finger_left">
     <visual>
       <origin xyz="0 0 0.035"/>
-      <geometry><box size="0.02 0.01 0.07"/></geometry>
-      <material name="cyan"/>
+      <geometry><box size="0.02 0.012 0.07"/></geometry>
+      <material name="dark"/>
+    </visual>
+    <visual>
+      <origin xyz="0 -0.007 0.055"/>
+      <geometry><box size="0.022 0.004 0.03"/></geometry>
+      <material name="orange"/>
     </visual>
   </link>
 
@@ -106,11 +163,35 @@
   <link name="finger_right">
     <visual>
       <origin xyz="0 0 0.035"/>
-      <geometry><box size="0.02 0.01 0.07"/></geometry>
+      <geometry><box size="0.02 0.012 0.07"/></geometry>
+      <material name="dark"/>
+    </visual>
+    <visual>
+      <origin xyz="0 0.007 0.055"/>
+      <geometry><box size="0.022 0.004 0.03"/></geometry>
+      <material name="orange"/>
+    </visual>
+  </link>
+
+  <!-- Wrist camera (visual only, does not change the kinematics) -->
+  <joint name="camera_joint" type="fixed">
+    <parent link="gripper_base"/>
+    <child link="camera_link"/>
+    <origin xyz="0.04 0 0.02"/>
+  </joint>
+  <link name="camera_link">
+    <visual>
+      <geometry><box size="0.025 0.05 0.03"/></geometry>
+      <material name="dark"/>
+    </visual>
+    <visual>
+      <origin xyz="0 0 0.02"/>
+      <geometry><cylinder radius="0.01" length="0.012"/></geometry>
       <material name="cyan"/>
     </visual>
   </link>
 
+  <!-- Tool tip: the point the IK moves to -->
   <joint name="tool_tip_joint" type="fixed">
     <parent link="gripper_base"/>
     <child link="tool_tip"/>
