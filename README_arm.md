@@ -1,0 +1,12 @@
+# Arm module (RoboTech) - Sprint 1
+- Packages: arm_description (URDF + launch), arm_kinematics (FK/IK + demo)
+- Units: meters / radians. Frame: base_link, z up. Zero pose = arm straight up.
+- Joints: base_yaw, shoulder_pitch, elbow_pitch, wrist_pitch, finger_left_joint, finger_right_joint
+- Gripper: each finger 0 (closed) to 0.045 (open); full opening ~0.10 m
+- Reach (gripper pointing down, tool tip at z=0.03): r = 0.14 to 0.53 m from the base
+- IK: from arm_kinematics import ik; q1,q2,q3,q4 = ik(x, y, z)  (raises ValueError if unreachable)
+- FK: from arm_kinematics import fk; x,y,z = fk(q1,q2,q3,q4)
+- Run: ros2 launch arm_description display.launch.py   (add gui:=false for the demo)
+- Demo: python3 arm_kinematics/ik_demo.py
+- Optional scene (table, toy, bin as static RViz markers): python3 arm_kinematics/scene_markers.py
+- Next (Sprint 2): inertia + ros2_control to run the arm in Gazebo
