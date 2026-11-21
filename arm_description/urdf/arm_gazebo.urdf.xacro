@@ -1,0 +1,455 @@
+<?xml version='1.0' encoding='utf-8'?>
+<robot xmlns:xacro="http://www.ros.org/wiki/xacro" name="robotech_arm">
+  <link name="world" />
+  <joint name="world_to_base" type="fixed">
+    <parent link="world" />
+    <child link="base_link" />
+    <origin xyz="0 0 0" rpy="0 0 0" />
+  </joint>
+  <xacro:property name="base_h" value="0.05" />
+  <xacro:property name="column_h" value="0.15" />
+  <xacro:property name="l1" value="0.30" />
+  <xacro:property name="l2" value="0.25" />
+  <xacro:property name="l3" value="0.10" />
+  <xacro:property name="pi2" value="1.5708" />
+  <material name="white">
+    <color rgba="0.93 0.93 0.95 1" />
+  </material>
+  <material name="orange">
+    <color rgba="1.00 0.55 0.10 1" />
+  </material>
+  <material name="dark">
+    <color rgba="0.20 0.20 0.23 1" />
+  </material>
+  <material name="red">
+    <color rgba="0.90 0.20 0.20 1" />
+  </material>
+  <material name="cyan">
+    <color rgba="0.20 0.80 0.90 1" />
+  </material>
+  <link name="base_link">
+    <visual>
+      <origin xyz="0 0 0.015" />
+      <geometry>
+        <cylinder radius="0.11" length="0.03" />
+      </geometry>
+      <material name="dark" />
+    </visual>
+    <visual>
+      <origin xyz="0 0 0.040" />
+      <geometry>
+        <cylinder radius="0.085" length="0.02" />
+      </geometry>
+      <material name="white" />
+    </visual>
+    <visual>
+      <origin xyz="0 0 0.0305" />
+      <geometry>
+        <cylinder radius="0.090" length="0.003" />
+      </geometry>
+      <material name="orange" />
+    </visual>
+    <inertial>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <mass value="0.3" />
+      <inertia ixx="0.001" ixy="0" ixz="0" iyy="0.001" iyz="0" izz="0.001" />
+    </inertial>
+    <collision>
+      <origin xyz="0 0 0.015" />
+      <geometry>
+        <cylinder radius="0.11" length="0.03" />
+      </geometry>
+    </collision>
+    <collision>
+      <origin xyz="0 0 0.040" />
+      <geometry>
+        <cylinder radius="0.085" length="0.02" />
+      </geometry>
+    </collision>
+    <collision>
+      <origin xyz="0 0 0.0305" />
+      <geometry>
+        <cylinder radius="0.090" length="0.003" />
+      </geometry>
+    </collision>
+  </link>
+  <joint name="base_yaw" type="revolute">
+    <parent link="base_link" />
+    <child link="turret_link" />
+    <origin xyz="0 0 ${base_h}" />
+    <axis xyz="0 0 1" />
+    <limit lower="-3.14" upper="3.14" effort="10" velocity="1.0" />
+  </joint>
+  <link name="turret_link">
+    <visual>
+      <origin xyz="0 0 ${column_h/2}" />
+      <geometry>
+        <cylinder radius="0.05" length="${column_h}" />
+      </geometry>
+      <material name="white" />
+    </visual>
+    <visual>
+      <origin xyz="0 0 ${column_h}" rpy="${pi2} 0 0" />
+      <geometry>
+        <cylinder radius="0.055" length="0.13" />
+      </geometry>
+      <material name="dark" />
+    </visual>
+    <inertial>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <mass value="0.3" />
+      <inertia ixx="0.001" ixy="0" ixz="0" iyy="0.001" iyz="0" izz="0.001" />
+    </inertial>
+    <collision>
+      <origin xyz="0 0 ${column_h/2}" />
+      <geometry>
+        <cylinder radius="0.05" length="${column_h}" />
+      </geometry>
+    </collision>
+    <collision>
+      <origin xyz="0 0 ${column_h}" rpy="${pi2} 0 0" />
+      <geometry>
+        <cylinder radius="0.055" length="0.13" />
+      </geometry>
+    </collision>
+  </link>
+  <joint name="shoulder_pitch" type="revolute">
+    <parent link="turret_link" />
+    <child link="upper_arm_link" />
+    <origin xyz="0 0 ${column_h}" />
+    <axis xyz="0 1 0" />
+    <limit lower="-1.57" upper="1.57" effort="10" velocity="1.0" />
+  </joint>
+  <link name="upper_arm_link">
+    <visual>
+      <origin xyz="0 0 0" rpy="${pi2} 0 0" />
+      <geometry>
+        <cylinder radius="0.045" length="0.15" />
+      </geometry>
+      <material name="orange" />
+    </visual>
+    <visual>
+      <origin xyz="0 0 ${l1/2}" />
+      <geometry>
+        <cylinder radius="0.035" length="${l1 - 0.06}" />
+      </geometry>
+      <material name="white" />
+    </visual>
+    <visual>
+      <origin xyz="0 0 ${l1}" rpy="${pi2} 0 0" />
+      <geometry>
+        <cylinder radius="0.05" length="0.10" />
+      </geometry>
+      <material name="dark" />
+    </visual>
+    <inertial>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <mass value="0.3" />
+      <inertia ixx="0.001" ixy="0" ixz="0" iyy="0.001" iyz="0" izz="0.001" />
+    </inertial>
+    <collision>
+      <origin xyz="0 0 0" rpy="${pi2} 0 0" />
+      <geometry>
+        <cylinder radius="0.045" length="0.15" />
+      </geometry>
+    </collision>
+    <collision>
+      <origin xyz="0 0 ${l1/2}" />
+      <geometry>
+        <cylinder radius="0.035" length="${l1 - 0.06}" />
+      </geometry>
+    </collision>
+    <collision>
+      <origin xyz="0 0 ${l1}" rpy="${pi2} 0 0" />
+      <geometry>
+        <cylinder radius="0.05" length="0.10" />
+      </geometry>
+    </collision>
+  </link>
+  <joint name="elbow_pitch" type="revolute">
+    <parent link="upper_arm_link" />
+    <child link="forearm_link" />
+    <origin xyz="0 0 ${l1}" />
+    <axis xyz="0 1 0" />
+    <limit lower="-2.6" upper="2.6" effort="10" velocity="1.0" />
+  </joint>
+  <link name="forearm_link">
+    <visual>
+      <origin xyz="0 0 0" rpy="${pi2} 0 0" />
+      <geometry>
+        <cylinder radius="0.04" length="0.12" />
+      </geometry>
+      <material name="orange" />
+    </visual>
+    <visual>
+      <origin xyz="0 0 ${l2/2}" />
+      <geometry>
+        <cylinder radius="0.03" length="${l2 - 0.06}" />
+      </geometry>
+      <material name="white" />
+    </visual>
+    <visual>
+      <origin xyz="0 0 ${l2}" rpy="${pi2} 0 0" />
+      <geometry>
+        <cylinder radius="0.04" length="0.09" />
+      </geometry>
+      <material name="dark" />
+    </visual>
+    <inertial>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <mass value="0.3" />
+      <inertia ixx="0.001" ixy="0" ixz="0" iyy="0.001" iyz="0" izz="0.001" />
+    </inertial>
+    <collision>
+      <origin xyz="0 0 0" rpy="${pi2} 0 0" />
+      <geometry>
+        <cylinder radius="0.04" length="0.12" />
+      </geometry>
+    </collision>
+    <collision>
+      <origin xyz="0 0 ${l2/2}" />
+      <geometry>
+        <cylinder radius="0.03" length="${l2 - 0.06}" />
+      </geometry>
+    </collision>
+    <collision>
+      <origin xyz="0 0 ${l2}" rpy="${pi2} 0 0" />
+      <geometry>
+        <cylinder radius="0.04" length="0.09" />
+      </geometry>
+    </collision>
+  </link>
+  <joint name="wrist_pitch" type="revolute">
+    <parent link="forearm_link" />
+    <child link="gripper_base" />
+    <origin xyz="0 0 ${l2}" />
+    <axis xyz="0 1 0" />
+    <limit lower="-3.14" upper="3.14" effort="10" velocity="1.0" />
+  </joint>
+  <link name="gripper_base">
+    <visual>
+      <origin xyz="0 0 0" rpy="${pi2} 0 0" />
+      <geometry>
+        <cylinder radius="0.032" length="0.11" />
+      </geometry>
+      <material name="orange" />
+    </visual>
+    <visual>
+      <origin xyz="0 0 0.02" />
+      <geometry>
+        <box size="0.04 0.12 0.03" />
+      </geometry>
+      <material name="dark" />
+    </visual>
+    <inertial>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <mass value="0.3" />
+      <inertia ixx="0.001" ixy="0" ixz="0" iyy="0.001" iyz="0" izz="0.001" />
+    </inertial>
+    <collision>
+      <origin xyz="0 0 0" rpy="${pi2} 0 0" />
+      <geometry>
+        <cylinder radius="0.032" length="0.11" />
+      </geometry>
+    </collision>
+    <collision>
+      <origin xyz="0 0 0.02" />
+      <geometry>
+        <box size="0.04 0.12 0.03" />
+      </geometry>
+    </collision>
+  </link>
+  <joint name="finger_left_joint" type="prismatic">
+    <parent link="gripper_base" />
+    <child link="finger_left" />
+    <origin xyz="0 0.01 0.03" />
+    <axis xyz="0 1 0" />
+    <limit lower="0.0" upper="0.045" effort="5" velocity="0.1" />
+  </joint>
+  <link name="finger_left">
+    <visual>
+      <origin xyz="0 0 0.035" />
+      <geometry>
+        <box size="0.02 0.012 0.07" />
+      </geometry>
+      <material name="dark" />
+    </visual>
+    <visual>
+      <origin xyz="0 -0.007 0.055" />
+      <geometry>
+        <box size="0.022 0.004 0.03" />
+      </geometry>
+      <material name="orange" />
+    </visual>
+    <inertial>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <mass value="0.3" />
+      <inertia ixx="0.001" ixy="0" ixz="0" iyy="0.001" iyz="0" izz="0.001" />
+    </inertial>
+    <collision>
+      <origin xyz="0 0 0.035" />
+      <geometry>
+        <box size="0.02 0.012 0.07" />
+      </geometry>
+    </collision>
+    <collision>
+      <origin xyz="0 -0.007 0.055" />
+      <geometry>
+        <box size="0.022 0.004 0.03" />
+      </geometry>
+    </collision>
+  </link>
+  <joint name="finger_right_joint" type="prismatic">
+    <parent link="gripper_base" />
+    <child link="finger_right" />
+    <origin xyz="0 -0.01 0.03" />
+    <axis xyz="0 -1 0" />
+    <limit lower="0.0" upper="0.045" effort="5" velocity="0.1" />
+  </joint>
+  <link name="finger_right">
+    <visual>
+      <origin xyz="0 0 0.035" />
+      <geometry>
+        <box size="0.02 0.012 0.07" />
+      </geometry>
+      <material name="dark" />
+    </visual>
+    <visual>
+      <origin xyz="0 0.007 0.055" />
+      <geometry>
+        <box size="0.022 0.004 0.03" />
+      </geometry>
+      <material name="orange" />
+    </visual>
+    <inertial>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <mass value="0.3" />
+      <inertia ixx="0.001" ixy="0" ixz="0" iyy="0.001" iyz="0" izz="0.001" />
+    </inertial>
+    <collision>
+      <origin xyz="0 0 0.035" />
+      <geometry>
+        <box size="0.02 0.012 0.07" />
+      </geometry>
+    </collision>
+    <collision>
+      <origin xyz="0 0.007 0.055" />
+      <geometry>
+        <box size="0.022 0.004 0.03" />
+      </geometry>
+    </collision>
+  </link>
+  <joint name="camera_joint" type="fixed">
+    <parent link="gripper_base" />
+    <child link="camera_link" />
+    <origin xyz="0.04 0 0.02" />
+  </joint>
+  <link name="camera_link">
+    <visual>
+      <geometry>
+        <box size="0.025 0.05 0.03" />
+      </geometry>
+      <material name="dark" />
+    </visual>
+    <visual>
+      <origin xyz="0 0 0.02" />
+      <geometry>
+        <cylinder radius="0.01" length="0.012" />
+      </geometry>
+      <material name="cyan" />
+    </visual>
+    <inertial>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <mass value="0.3" />
+      <inertia ixx="0.001" ixy="0" ixz="0" iyy="0.001" iyz="0" izz="0.001" />
+    </inertial>
+    <collision>
+      <geometry>
+        <box size="0.025 0.05 0.03" />
+      </geometry>
+    </collision>
+    <collision>
+      <origin xyz="0 0 0.02" />
+      <geometry>
+        <cylinder radius="0.01" length="0.012" />
+      </geometry>
+    </collision>
+  </link>
+  <joint name="tool_tip_joint" type="fixed">
+    <parent link="gripper_base" />
+    <child link="tool_tip" />
+    <origin xyz="0 0 ${l3}" />
+  </joint>
+  <link name="tool_tip">
+    <visual>
+      <geometry>
+        <sphere radius="0.008" />
+      </geometry>
+      <material name="red" />
+    </visual>
+    <inertial>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <mass value="0.3" />
+      <inertia ixx="0.001" ixy="0" ixz="0" iyy="0.001" iyz="0" izz="0.001" />
+    </inertial>
+    <collision>
+      <geometry>
+        <sphere radius="0.008" />
+      </geometry>
+    </collision>
+  </link>
+  <gazebo reference="base_link">
+    <material>Gazebo/Orange</material>
+    <gravity>false</gravity>
+  </gazebo>
+  <gazebo reference="turret_link">
+    <material>Gazebo/White</material>
+    <gravity>false</gravity>
+  </gazebo>
+  <gazebo reference="upper_arm_link">
+    <material>Gazebo/Orange</material>
+    <gravity>false</gravity>
+  </gazebo>
+  <gazebo reference="forearm_link">
+    <material>Gazebo/Orange</material>
+    <gravity>false</gravity>
+  </gazebo>
+  <gazebo reference="gripper_base">
+    <material>Gazebo/Orange</material>
+    <gravity>false</gravity>
+  </gazebo>
+  <gazebo reference="finger_left">
+    <material>Gazebo/Orange</material>
+    <gravity>false</gravity>
+  </gazebo>
+  <gazebo reference="finger_right">
+    <material>Gazebo/Orange</material>
+    <gravity>false</gravity>
+  </gazebo>
+  <gazebo reference="camera_link">
+    <material>Gazebo/DarkGrey</material>
+    <gravity>false</gravity>
+  </gazebo>
+  <gazebo reference="tool_tip">
+    <material>Gazebo/Grey</material>
+    <gravity>false</gravity>
+  </gazebo>
+  <gazebo>
+    <plugin name="arm_joint_trajectory" filename="libgazebo_ros_joint_pose_trajectory.so">
+      <ros>
+        <remapping>set_joint_trajectory:=arm_trajectory</remapping>
+      </ros>
+      <update_rate>50</update_rate>
+    </plugin>
+    <plugin name="arm_joint_states" filename="libgazebo_ros_joint_state_publisher.so">
+      <ros />
+      <update_rate>30</update_rate>
+      <joint_name>base_yaw</joint_name>
+      <joint_name>shoulder_pitch</joint_name>
+      <joint_name>elbow_pitch</joint_name>
+      <joint_name>wrist_pitch</joint_name>
+      <joint_name>finger_left_joint</joint_name>
+      <joint_name>finger_right_joint</joint_name>
+    </plugin>
+  </gazebo>
+</robot>
