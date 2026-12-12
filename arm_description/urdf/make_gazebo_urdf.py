@@ -36,7 +36,7 @@ for link in links:
         ET.SubElement(ine, "mass", value="0.3")
         ET.SubElement(ine, "inertia", ixx="0.001", ixy="0", ixz="0",
                       iyy="0.001", iyz="0", izz="0.001")
-    if link.find("collision") is None:
+    if link.find("collision") is None and link.get("name") not in ("tool_tip", "camera_link"):
         for vis in link.findall("visual"):
             geom = vis.find("geometry")
             if geom is None:
