@@ -8,6 +8,10 @@ Camera detects the items, and the arm picks and drops each one (VG = virtual gri
 
 
 
+https://github.com/user-attachments/assets/3e3307c2-4691-4143-9f7f-076b08728cf5
+
+
+
 
 RoboTech is a simulated robotic arm that sorts books and toys in a warehouse. The arm is modelled in URDF, controlled with forward and inverse kinematics written in Python, and runs pick-and-place in ROS 2 Humble and Gazebo 11. A camera-based vision module detects the items and their positions.
 
